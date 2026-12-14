@@ -14,7 +14,7 @@ router.post('/propiedades/crear',
     body('titulo').notEmpty().withMessage('El Título del anuncio es obligatorio'),
     body('descripcion')
         .notEmpty().withMessage('La Descripción no puede ser vacía')
-        .isLength({ max: 200 }).withMessage('La descripción es más larga de 200 caracteres'),
+        .isLength({ max: 500 }).withMessage('La descripción es más larga de 500 caracteres'),
     body('categoria').isNumeric().withMessage('Selecciona una categoría'),
     body('precio').isNumeric().withMessage('Selecciona un rango de precio'),
     body('habitaciones').isNumeric().withMessage('Selecciona la cantidad de Habitaciones'),
@@ -39,7 +39,7 @@ router.post('/propiedades/editar/:id',
     body('titulo').notEmpty().withMessage('El Título del anuncio es obligatorio'),
     body('descripcion')
         .notEmpty().withMessage('La Descripción no puede ser vacía')
-        .isLength({ max: 200 }).withMessage('La descripción es más larga de 200 caracteres'),
+        .isLength({ max: 500 }).withMessage('La descripción es más larga de 500 caracteres'),
     body('categoria').isNumeric().withMessage('Selecciona una categoría'),
     body('precio').isNumeric().withMessage('Selecciona un rango de precio'),
     body('habitaciones').isNumeric().withMessage('Selecciona la cantidad de Habitaciones'),

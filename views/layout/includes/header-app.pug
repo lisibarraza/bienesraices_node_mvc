@@ -3,9 +3,15 @@ header.bg-indigo-600.p-4
         a(href="/" class="text-2xl text-white font-extrabold text-center") Bienes 
             span.font-normal Raices
 
-        nav(class=" my-5 text-sm md:flex md:items-center md:gap-3 font-bold text-white hidden")
-            a(href="/auth/registro") Crear Cuenta
-            a(href="/auth/login") Iniciar Sesión
+        nav(class="my-5 text-sm md:flex md:items-center md:gap-3 font-bold text-white hidden")
+            if usuario
+                a(href="/mis-propiedades") Mis Propiedades
+                form(action="/auth/cerrar-sesion" method="POST")
+                    input(type="hidden" name="_csrf" value=csrfToken)
+                    input(type="submit" class="bg-indigo-800 py-2 px-6 rounded-lg cursor-pointer" value="Cerrar Sesión")
+            else
+                a(href="/auth/registro") Crear Cuenta
+                a(href="/auth/login") Iniciar Sesión
 
 div(class="bg-indigo-700 py-5 hidden lg:block")
     div(class="container mx-auto flex justify-between")

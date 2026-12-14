@@ -10,7 +10,7 @@ const inicio = async (req, res) => {
         Propiedad.findAll({
             limit: 3,
             where: {
-                categoriaId: 1
+                categoriaId: 1, publicado: true
             },
             include: [{
                 model: Precio,
@@ -23,7 +23,7 @@ const inicio = async (req, res) => {
         Propiedad.findAll({
             limit: 3,
             where: {
-                categoriaId: 2
+                categoriaId: 2, publicado: true
             },
             include: [{
                 model: Precio,
@@ -46,7 +46,7 @@ const inicio = async (req, res) => {
         precios,
         casas,
         apartamentos,
-        csrfToken: req.csrfToken()
+        csrfToken: req.csrfToken(), usuario: req.usuario
     })
 }
 
@@ -79,7 +79,7 @@ const categoria = async (req, res) => {
     res.render('categoria', {
         pagina: `Resultados de la categoría: ${categoria.nombre}s en Venta`,
         propiedades,
-        csrfToken: req.csrfToken()
+        csrfToken: req.csrfToken(), usuario: req.usuario
     })
 
 }
@@ -87,7 +87,7 @@ const categoria = async (req, res) => {
 const noEncontrado = (req, res) => {
     res.render('404', {
         pagina: 'No Encontrada',
-        csrfToken: req.csrfToken()
+        csrfToken: req.csrfToken(), usuario: req.usuario
     })
 }
 
@@ -115,7 +115,7 @@ const buscador = async (req, res) => {
     res.render('busqueda', {
         pagina: 'Resultados de la Búsqueda',
         propiedades,
-        csrfToken: req.csrfToken()
+        csrfToken: req.csrfToken(), usuario: req.usuario
     })
 }
 

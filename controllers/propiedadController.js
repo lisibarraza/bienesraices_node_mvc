@@ -193,7 +193,7 @@ const almacenarImagen = async (req, res, next) =>{
 
         await propiedad.save()
 
-        next()
+        return res.status(200).json({ ok: true })
 
     } catch(error){
         console.log(error)
@@ -321,9 +321,15 @@ const eliminar = async (req,res) => {
     //Eliminar la Propiedad
     try{
 
-        ///Eliminar Imagen asociada
-        await unlink(`public/uploads/${propiedad.imagen}`)
-        console.log(`Se eliminó la imagen ${propiedad.imagen}`) 
+        ///Eliminar Imagen asociada si existe
+        if (propiedad.imagen) {
+            try {
+                await unlink(`public/uploads/${propiedad.imagen}`);
+                console.log(`Se eliminó la imagen ${propiedad.imagen}`);
+            } catch (e) {
+                console.log("Imagen no encontrada en disco, continuando eliminación...");
+            }
+        }
 
         await propiedad.destroy()
 

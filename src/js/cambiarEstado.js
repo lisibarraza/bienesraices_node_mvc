@@ -10,13 +10,13 @@
         const { propiedadId: id } = e.target.dataset
         
         try {
-            const url = `/propiedades/${id}`
+            const url = `/propiedades/${id}?_csrf=${token}`
 
             const respuesta = await fetch(url, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
-                    'CSRF-TOKEN': token
+                    'CSRF-Token': token
                 }
             })
 

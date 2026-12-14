@@ -12,6 +12,9 @@ import db from './config/db.js'
 const app = express()
 
 //habilitar lectura de datos de formularios
+app.use( express.json() )
+app.use( express.json() )
+app.use( express.json() )
 app.use( express.urlencoded({extended: true}))
 
 //Habilitar Cookie PArser
